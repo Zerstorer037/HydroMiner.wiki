@@ -108,12 +108,17 @@ El diseño actual de HydroMiner es robusto y funcional, pero hay varias oportuni
 ### **Ejemplo de Interfaz Gráfica**
 (Puedes incluir capturas de pantalla de tu sistema Node-RED o gráficos en tiempo real)
 
+### **Ejemplo de Interfaz Gráfica**
+(Puedes incluir capturas de pantalla de tu sistema Node-RED o gráficos en tiempo real)
+
 Ejemplo:
-```markdown
 ![Interfaz gráfica Node-RED](ruta/de/la/interfaz.png)
 
+---
 
-## Diagrama de Conexion de Hardware
+### **Diagrama de Conexión de Hardware**
+
+```plaintext
    +-------------------+
    |   Arduino Mega    |
    +-------------------+
@@ -133,3 +138,4 @@ Ejemplo:
   +------------------+       +---------------+
   |   Node-RED       |----->|    Firebase    |
   +------------------+       +---------------+
+
