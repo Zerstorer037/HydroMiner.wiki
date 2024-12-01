@@ -37,9 +37,51 @@ El sistema está compuesto por tres capas principales:
 - **Puerto Serial:** Permite la transferencia de datos desde el Arduino hacia una computadora o servidor.
 - **Node-RED a Firebase:** Los datos recolectados son enviados a Firebase para almacenamiento y análisis.
 
+## 2. Componentes de Hardware
+
+| **Componente**         | **Función**                                                                                  |
+|-------------------------|---------------------------------------------------------------------------------------------|
+| **Arduino Mega 2560**   | Procesa los datos recolectados por los sensores y se comunica con el sistema superior.      |
+| **Sensor TDS**          | Mide los sólidos disueltos totales en el agua.                                              |
+| **Sensor de pH**        | Mide el nivel de acidez o alcalinidad del agua.                                             |
+| **DS18B20**             | Mide la temperatura del agua.                                                              |
+| **Resistencia pull-up** | Asegura la comunicación estable del DS18B20.                                               |
+| **Cables de conexión**  | Conectan los sensores al Arduino.                                                          |
+
 ---
 
-## 2. Futuras Mejoras
+## 3. Flujo de Datos
+
+1. **Recolectar Datos:**
+   - Los sensores miden continuamente **TDS**, **pH**, y **Temperatura**.
+   - Los valores son convertidos a datos digitales por el Arduino.
+
+2. **Clasificar:**
+   - El firmware del Arduino clasifica los valores en categorías predefinidas (e.g., TDS: "Aceptable", pH: "Neutral").
+
+3. **Transmitir:**
+   - Los datos clasificados son enviados a través del puerto serial en formato JSON.
+
+4. **Visualizar y Almacenar:**
+   - **Node-RED:** Grafica los valores en tiempo real y genera alertas en caso de exceder umbrales.
+   - **Firebase:** Almacena los datos para su análisis posterior.
+
+---
+
+## 4. Diagramas y Capturas
+
+### **Ejemplo de Interfaz Gráfica**
+(Puedes incluir capturas de pantalla de tu sistema Node-RED o gráficos en tiempo real)
+
+### **Ejemplo de Interfaz Gráfica**
+(Puedes incluir capturas de pantalla de tu sistema Node-RED o gráficos en tiempo real)
+
+Ejemplo:
+![Interfaz gráfica Node-RED](ruta/de/la/interfaz.png)
+
+---
+
+## 5. Futuras Mejoras
 
 El diseño actual de HydroMiner es robusto y funcional, pero hay varias oportunidades para ampliarlo y mejorarlo en el futuro. Estas mejoras permitirán que el sistema sea más eficiente, escalable y adaptable a diferentes entornos.
 
@@ -71,71 +113,3 @@ El diseño actual de HydroMiner es robusto y funcional, pero hay varias oportuni
 - Diseñar un encapsulado resistente al agua y a las condiciones climáticas extremas para aumentar la durabilidad del hardware.
 
 ---
-
-## 3. Componentes de Hardware
-
-| **Componente**         | **Función**                                                                                  |
-|-------------------------|---------------------------------------------------------------------------------------------|
-| **Arduino Mega 2560**   | Procesa los datos recolectados por los sensores y se comunica con el sistema superior.      |
-| **Sensor TDS**          | Mide los sólidos disueltos totales en el agua.                                              |
-| **Sensor de pH**        | Mide el nivel de acidez o alcalinidad del agua.                                             |
-| **DS18B20**             | Mide la temperatura del agua.                                                              |
-| **Resistencia pull-up** | Asegura la comunicación estable del DS18B20.                                               |
-| **Cables de conexión**  | Conectan los sensores al Arduino.                                                          |
-
----
-
-## 4. Flujo de Datos
-
-1. **Recolectar Datos:**
-   - Los sensores miden continuamente **TDS**, **pH**, y **Temperatura**.
-   - Los valores son convertidos a datos digitales por el Arduino.
-
-2. **Clasificar:**
-   - El firmware del Arduino clasifica los valores en categorías predefinidas (e.g., TDS: "Aceptable", pH: "Neutral").
-
-3. **Transmitir:**
-   - Los datos clasificados son enviados a través del puerto serial en formato JSON.
-
-4. **Visualizar y Almacenar:**
-   - **Node-RED:** Grafica los valores en tiempo real y genera alertas en caso de exceder umbrales.
-   - **Firebase:** Almacena los datos para su análisis posterior.
-
----
-
-## 5. Diagramas y Capturas
-
-### **Ejemplo de Interfaz Gráfica**
-(Puedes incluir capturas de pantalla de tu sistema Node-RED o gráficos en tiempo real)
-
-### **Ejemplo de Interfaz Gráfica**
-(Puedes incluir capturas de pantalla de tu sistema Node-RED o gráficos en tiempo real)
-
-Ejemplo:
-![Interfaz gráfica Node-RED](ruta/de/la/interfaz.png)
-
----
-
-### **Diagrama de Conexión de Hardware**
-
-```plaintext
-   +-------------------+
-   |   Arduino Mega    |
-   +-------------------+
-          |         |          
-       A0 |         | A1
-      (pH)         (TDS)
-          |
-          | D2
-         (DS18B20)
-          |
-          V
-   +-------------------+
-   | Comunicación Serial|
-   +-------------------+
-          |
-          V
-  +------------------+       +---------------+
-  |   Node-RED       |----->|    Firebase    |
-  +------------------+       +---------------+
-
